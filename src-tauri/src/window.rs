@@ -116,6 +116,29 @@ pub fn set_macos_window_level(_window: &tauri::WebviewWindow) {
     // No-op on non-macOS platforms
 }
 
+pub fn show_app_window(window: &tauri::WebviewWindow) -> tauri::Result<()> {
+    #[cfg(target_os = "macos")]
+    {
+        use objc2_app_kit::NSApplication;
+        use objc2_foundation::MainThreadMarker;
+
+        if let Some(main_thread) = MainThreadMarker::new() {
+            NSApplication::sharedApplication(main_thread).activate();
+        } else {
+            eprintln!("Failed to activate app: window activation must run on the main thread");
+        }
+    }
+
+    set_macos_window_level(window);
+    if let Err(error) = position_window_near_tray(window) {
+        eprintln!("Failed to position app window: {error}");
+    }
+    window.show()?;
+    window.unminimize()?;
+    window.set_focus()?;
+    Ok(())
+}
+
 // ============================================================================
 // Window Control Commands
 // ============================================================================

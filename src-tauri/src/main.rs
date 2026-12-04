@@ -37,7 +37,7 @@ mod updater;
 use config::load_config;
 use state::AppState;
 use tray::generate_tray_icon;
-use window::{position_window_near_tray, set_macos_window_level};
+use window::show_app_window;
 
 fn main() {
     // Load environment variables from .env file
@@ -53,12 +53,9 @@ fn main() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
-                if let Err(error) = position_window_near_tray(&window) {
-                    eprintln!("Failed to position app window: {error}");
+                if let Err(error) = show_app_window(&window) {
+                    eprintln!("Failed to show app window: {error}");
                 }
-                let _ = window.show();
-                let _ = window.set_focus();
-                let _ = window.unminimize();
             }
         }))
         .plugin(tauri_plugin_autostart::init(
@@ -128,12 +125,9 @@ fn main() {
                         }
                         "show" => {
                             if let Some(window) = app.get_webview_window("main") {
-                                if let Err(error) = position_window_near_tray(&window) {
-                                    eprintln!("Failed to position app window: {error}");
+                                if let Err(error) = show_app_window(&window) {
+                                    eprintln!("Failed to show app window: {error}");
                                 }
-                                let _ = window.show();
-                                let _ = window.set_focus();
-                                let _ = window.unminimize();
                             }
                         }
                         "hide" => {
@@ -165,13 +159,9 @@ fn main() {
                             if window.is_visible().unwrap_or(false) {
                                 let _ = window.hide();
                             } else {
-                                set_macos_window_level(&window);
-                                if let Err(error) = position_window_near_tray(&window) {
-                                    eprintln!("Failed to position app window: {error}");
+                                if let Err(error) = show_app_window(&window) {
+                                    eprintln!("Failed to show app window: {error}");
                                 }
-                                let _ = window.show();
-                                let _ = window.set_focus();
-                                let _ = window.unminimize();
                             }
                         }
                     }
@@ -181,12 +171,9 @@ fn main() {
             // Always show the window on startup — Angular handles the correct
             // view (login vs alerts) based on auth status via checkAuthStatus().
             if let Some(window) = app.get_webview_window("main") {
-                set_macos_window_level(&window);
-                if let Err(error) = position_window_near_tray(&window) {
-                    eprintln!("Failed to position app window: {error}");
+                if let Err(error) = show_app_window(&window) {
+                    eprintln!("Failed to show app window: {error}");
                 }
-                let _ = window.show();
-                let _ = window.set_focus();
             }
 
             Ok(())
