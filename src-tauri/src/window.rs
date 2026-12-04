@@ -31,7 +31,7 @@ pub fn position_window_near_tray(window: &tauri::WebviewWindow) -> tauri::Result
 
             // Logical size (will be scaled by DPI automatically by Tauri)
             let window_width = 420.0;
-            let window_height = 600.0;
+            let window_height = 700.0;
             let margin = 10i32;
 
             let taskbar_height = 48i32;
