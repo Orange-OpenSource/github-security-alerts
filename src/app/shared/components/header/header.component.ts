@@ -31,6 +31,7 @@ type ViewMode = 'alerts' | 'repos' | 'settings';
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   @Input() authenticated = false;
+  @Input() username: string | null = null;
   @Input() alertsLoading = false;
   @Input() currentView: ViewMode = 'alerts';
 

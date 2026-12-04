@@ -11,8 +11,15 @@
 
 <div class="header">
   <div class="header-left" (click)="showAlerts()" style="cursor: pointer">
-    <i class="ti ti-shield-half-filled logo"></i>
-    <span class="title">GitHub Security Alerts</span>
+    <span class="logo-container" aria-hidden="true">
+      <i class="ti ti-shield-check logo"></i>
+    </span>
+    <span class="header-title">
+      <span class="title">GitHub Security Alerts</span>
+      <span class="username" *ngIf="authenticated && username"
+        >@{{ username }}</span
+      >
+    </span>
   </div>
   <div class="header-right" *ngIf="authenticated">
     <button

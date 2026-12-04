@@ -25,7 +25,7 @@
     display: flex;
     align-items: center;
     cursor: pointer;
-    gap: 8px;
+    gap: 10px;
     -webkit-app-region: no-drag;
     transition: opacity 0.2s;
 
@@ -33,14 +33,37 @@
       opacity: 0.8;
     }
 
-    .logo {
-      font-size: 22px;
-      color: colors.$accent-color;
+    .logo-container {
+      display: flex;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(colors.$success-color, 0.2);
+
+      .logo {
+        font-size: 20px;
+        // color: colors.$success-color;
+      }
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .title {
       font-weight: 600;
       font-size: 14px;
+    }
+
+    .username {
+      color: colors.$text-secondary;
+      font-size: 10px;
+      line-height: 1;
     }
   }
 

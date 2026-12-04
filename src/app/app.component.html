@@ -13,6 +13,7 @@
   <!-- Header -->
   <app-header
     [authenticated]="authenticated"
+    [username]="username"
     [alertsLoading]="alertsLoading"
     [currentView]="currentView"
     (refresh)="fetchAlerts()"
