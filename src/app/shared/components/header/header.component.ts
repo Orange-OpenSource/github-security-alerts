@@ -99,12 +99,4 @@ export class HeaderComponent implements OnInit, OnDestroy {
       .catch((error) => console.error('Failed to drag window:', error));
   }
 
-  async minimizeApp(): Promise<void> {
-    try {
-      const { invoke } = await import('@tauri-apps/api/core');
-      await invoke('minimize_window');
-    } catch (error) {
-      console.error('Failed to minimize window:', error);
-    }
-  }
 }

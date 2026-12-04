@@ -179,10 +179,29 @@ fn main() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            // Intercept close — hide instead of quit (tray app)
-            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                let _ = window.hide();
-                api.prevent_close();
+            match event {
+                tauri::WindowEvent::CloseRequested { api, .. } => {
+                    let _ = window.hide();
+                    api.prevent_close();
+                }
+                tauri::WindowEvent::Focused(false) => {
+                    let window = window.clone();
+                    std::thread::spawn(move || {
+                        std::thread::sleep(std::time::Duration::from_millis(150));
+                        match window.is_focused() {
+                            Ok(true) => {}
+                            Ok(false) => {
+                                if let Err(error) = window.hide() {
+                                    eprintln!("Failed to hide window after focus loss: {error}");
+                                }
+                            }
+                            Err(error) => {
+                                eprintln!("Failed to check window focus before hiding: {error}");
+                            }
+                        }
+                    });
+                }
+                _ => {}
             }
         })
         .invoke_handler(tauri::generate_handler![
@@ -205,8 +224,7 @@ fn main() {
             config::get_refresh_interval,
             config::set_refresh_interval,
             config::get_launch_at_startup,
-            config::set_launch_at_startup,
-            window::minimize_window
+            config::set_launch_at_startup
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

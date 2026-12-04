@@ -91,24 +91,11 @@ fn position_macos_window_near_pointer(window: &tauri::WebviewWindow) -> tauri::R
 
 /// Configure the window for macOS tray-app behavior:
 /// - Visible on all Spaces (never swept away by swipe gestures)
-/// - Does not auto-hide when the app loses focus
 #[cfg(target_os = "macos")]
 pub fn set_macos_window_level(window: &tauri::WebviewWindow) {
-    use objc2_app_kit::NSWindow;
-
     // Visible on all Spaces via Tauri native API
     // (sets NSWindowCollectionBehaviorCanJoinAllSpaces under the hood)
     let _ = window.set_visible_on_all_workspaces(true);
-
-    // setHidesOnDeactivate is not exposed by Tauri — call via objc2-app-kit.
-    // Prevents macOS from auto-hiding the window when the app loses focus.
-    unsafe {
-        let ns_window: &NSWindow = &*window
-            .ns_window()
-            .expect("Failed to get NSWindow handle")
-            .cast();
-        ns_window.setHidesOnDeactivate(false);
-    }
 }
 
 #[cfg(not(target_os = "macos"))]
@@ -139,11 +126,3 @@ pub fn show_app_window(window: &tauri::WebviewWindow) -> tauri::Result<()> {
     Ok(())
 }
 
-// ============================================================================
-// Window Control Commands
-// ============================================================================
-
-#[tauri::command]
-pub fn minimize_window(window: tauri::WebviewWindow) -> Result<(), String> {
-    window.hide().map_err(|e| format!("Failed to hide window: {}", e))
-}
