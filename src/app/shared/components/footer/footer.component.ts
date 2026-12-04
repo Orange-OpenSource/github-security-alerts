@@ -9,7 +9,7 @@
  * Software description: A modern desktop application that monitors security vulnerabilities across your GitHub repositories in real-time.
  */
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { AlertsResponse, TauriService } from '../../../core/services';
 
 @Component({
@@ -18,14 +18,22 @@ import { AlertsResponse, TauriService } from '../../../core/services';
   styleUrls: ['./footer.component.scss'],
   standalone: false,
 })
-export class FooterComponent {
+export class FooterComponent implements OnChanges {
   @Input() alerts: AlertsResponse | null = null;
   @Input() authenticated = false;
 
+  private lastSyncedAt: Date | null = null;
+
   constructor(private tauriService: TauriService) {}
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['alerts'] && this.alerts) {
+      this.lastSyncedAt = new Date();
+    }
+  }
+
   getLastUpdate(): string {
-    return new Date().toLocaleTimeString();
+    return this.lastSyncedAt?.toLocaleTimeString() ?? '';
   }
 
   openGitHub(): void {

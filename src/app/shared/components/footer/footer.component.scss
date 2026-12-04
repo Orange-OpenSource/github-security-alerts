@@ -21,6 +21,20 @@
   font-size: 11px;
   color: colors.$text-secondary;
 
+  .update-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sync-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: colors.$success-color;
+  }
+
   .version {
     opacity: 0.6;
     cursor: pointer;

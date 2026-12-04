@@ -10,9 +10,10 @@
 -->
 
 <div class="footer">
-  <span class="update-time" *ngIf="alerts && authenticated"
-    >Last update: {{ getLastUpdate() }}</span
-  >
+  <span class="update-time" *ngIf="alerts && authenticated">
+    <span class="sync-dot" aria-hidden="true"></span>
+    Synced {{ getLastUpdate() }}
+  </span>
   <span
     class="version"
     (click)="openGitHub()"
