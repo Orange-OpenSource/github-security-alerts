@@ -73,11 +73,27 @@ fn main() {
             #[cfg(target_os = "macos")]
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
 
-            // Enable autostart on first run
+            // Apply the saved startup preference and refresh the launch agent path.
             use tauri_plugin_autostart::ManagerExt;
             let autostart_manager = app.autolaunch();
-            if !autostart_manager.is_enabled().unwrap_or(false) {
-                let _ = autostart_manager.enable();
+            let launch_at_startup = app
+                .state::<AppState>()
+                .config
+                .lock()
+                .map_err(|error| {
+                    std::io::Error::other(format!(
+                        "Failed to read launch-at-startup preference: {error}"
+                    ))
+                })?
+                .launch_at_startup;
+            let autostart_result = if launch_at_startup {
+                autostart_manager.enable()
+            } else {
+                autostart_manager.disable()
+            };
+            if let Err(error) = autostart_result {
+                eprintln!("Failed to apply launch-at-startup preference: {error}");
+            } else if launch_at_startup {
                 println!("Autostart enabled");
             }
 
@@ -193,6 +209,8 @@ fn main() {
             updater::get_current_version,
             config::get_refresh_interval,
             config::set_refresh_interval,
+            config::get_launch_at_startup,
+            config::set_launch_at_startup,
             window::minimize_window
         ])
         .run(tauri::generate_context!())

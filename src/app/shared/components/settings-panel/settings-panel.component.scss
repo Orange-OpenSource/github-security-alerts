@@ -130,6 +130,18 @@
           }
         }
       }
+
+      .startup-setting {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 16px;
+        cursor: pointer;
+
+        .settings-label {
+          flex: 1;
+        }
+      }
     }
   }
 
@@ -145,6 +157,65 @@
     background: colors.$border-color;
     border-radius: 3px;
   }
+}
+
+.toggle-control {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 42px;
+  margin-left: auto;
+  width: 42px;
+  height: 24px;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+
+    &:focus-visible + .toggle-slider {
+      outline: 2px solid #4a90d9;
+      outline-offset: 2px;
+    }
+
+    &:checked + .toggle-slider {
+      background: #4a90d9;
+
+      &::before {
+        transform: translateX(18px);
+      }
+    }
+
+    &:disabled + .toggle-slider {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: colors.$border-color;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+
+    &::before {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      content: "";
+      transition: transform 0.2s;
+    }
+  }
+}
+
+.setting-error {
+  color: colors.$danger-color;
+  font-size: 12px;
 }
 
 .system-btn {

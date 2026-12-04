@@ -23,6 +23,7 @@ Why ? **This application is not code-signed** with a commercial certificate, whi
 - **GitHub Integration**: Seamless authentication via GitHub personal access tokens
 - **System Tray Integration**: Minimize to system tray with icon status indicators
 - **Auto-refresh**: Automatic alert updates every hour (configurable)
+- **Launch at Startup**: Configure automatic launch at sign-in from Settings (enabled by default)
 
 ## 📥 Download
 

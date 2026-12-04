@@ -39,6 +39,30 @@
       </label>
     </div>
 
+    <div class="settings-group" *ngIf="isTauri">
+      <label class="startup-setting">
+        <span class="settings-label">
+          <span class="label-text">Launch at startup</span>
+          <span class="button-description">
+            Start the app automatically
+          </span>
+        </span>
+        <span class="toggle-control">
+          <input
+            type="checkbox"
+            role="switch"
+            [checked]="launchAtStartup"
+            [disabled]="isLoadingLaunchAtStartup || isSavingLaunchAtStartup"
+            (change)="onLaunchAtStartupChange($event)"
+          />
+          <span class="toggle-slider"></span>
+        </span>
+      </label>
+      <div class="setting-error" *ngIf="launchAtStartupError" role="alert">
+        {{ launchAtStartupError }}
+      </div>
+    </div>
+
     <!-- Windows-only Taskbar Settings -->
     <div class="settings-group" *ngIf="isWindows">
       <div class="settings-label">

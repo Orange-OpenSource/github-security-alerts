@@ -21,10 +21,16 @@ pub struct AppConfig {
     pub selected_repos: Vec<String>,
     #[serde(default = "default_refresh_interval")]
     pub refresh_interval_minutes: u32,
+    #[serde(default = "default_launch_at_startup")]
+    pub launch_at_startup: bool,
 }
 
 fn default_refresh_interval() -> u32 {
     60 // Default to 1 hour
+}
+
+fn default_launch_at_startup() -> bool {
+    true
 }
 
 impl Default for AppConfig {
@@ -33,7 +39,24 @@ impl Default for AppConfig {
             access_token: None,
             selected_repos: vec![],
             refresh_interval_minutes: 60, // Default to 1 hour
+            launch_at_startup: true,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::AppConfig;
+
+    #[test]
+    fn launch_at_startup_defaults_to_enabled() {
+        assert!(AppConfig::default().launch_at_startup);
+
+        let config: AppConfig = serde_json::from_str(
+            r#"{"access_token":null,"selected_repos":[],"refresh_interval_minutes":60}"#,
+        )
+        .unwrap();
+        assert!(config.launch_at_startup);
     }
 }
 

@@ -27,10 +27,15 @@ export class SettingsPanelComponent implements OnInit, OnDestroy {
   @Output() refreshIntervalChange = new EventEmitter<number>();
 
   isWindows = false;
+  isTauri = false;
   currentVersion = '';
   updateAvailable = false;
   isCheckingForUpdates = false;
   isInstallingUpdate = false;
+  launchAtStartup = true;
+  isLoadingLaunchAtStartup = true;
+  isSavingLaunchAtStartup = false;
+  launchAtStartupError: string | null = null;
 
   constructor(
     private tauriService: TauriService,
@@ -39,7 +44,8 @@ export class SettingsPanelComponent implements OnInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     this.isWindows = this.tauriService.isWindows();
-    await this.loadUpdateInfo();
+    this.isTauri = this.tauriService.isTauri;
+    await Promise.all([this.loadUpdateInfo(), this.loadLaunchAtStartup()]);
   }
 
   onLogout(): void {
@@ -50,6 +56,40 @@ export class SettingsPanelComponent implements OnInit, OnDestroy {
     const value = parseInt((event.target as HTMLSelectElement).value, 10);
     this.refreshInterval = value;
     this.refreshIntervalChange.emit(value);
+  }
+
+  async loadLaunchAtStartup(): Promise<void> {
+    if (!this.isTauri) {
+      this.isLoadingLaunchAtStartup = false;
+      return;
+    }
+
+    try {
+      this.launchAtStartup = await this.tauriService.getLaunchAtStartup();
+    } catch (error) {
+      this.launchAtStartupError = 'Failed to load the launch-at-startup setting.';
+      console.error(this.launchAtStartupError, error);
+    } finally {
+      this.isLoadingLaunchAtStartup = false;
+    }
+  }
+
+  async onLaunchAtStartupChange(event: Event): Promise<void> {
+    const enabled = (event.target as HTMLInputElement).checked;
+    const previous = this.launchAtStartup;
+    this.launchAtStartup = enabled;
+    this.isSavingLaunchAtStartup = true;
+    this.launchAtStartupError = null;
+
+    try {
+      await this.tauriService.setLaunchAtStartup(enabled);
+    } catch (error) {
+      this.launchAtStartup = previous;
+      this.launchAtStartupError = 'Failed to update the launch-at-startup setting.';
+      console.error(this.launchAtStartupError, error);
+    } finally {
+      this.isSavingLaunchAtStartup = false;
+    }
   }
 
   async openTaskbarSettings(): Promise<void> {

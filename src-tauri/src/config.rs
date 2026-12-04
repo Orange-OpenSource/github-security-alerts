@@ -70,3 +70,50 @@ pub fn set_refresh_interval(app: tauri::AppHandle, minutes: u32) -> Result<(), S
     save_config(&config)?;
     Ok(())
 }
+
+#[tauri::command]
+pub fn get_launch_at_startup(app: tauri::AppHandle) -> Result<bool, String> {
+    use crate::state::AppState;
+
+    let state = app.try_state::<AppState>().ok_or("No state")?;
+    let config = state.config.lock().map_err(|error| error.to_string())?;
+    Ok(config.launch_at_startup)
+}
+
+#[tauri::command]
+pub fn set_launch_at_startup(app: tauri::AppHandle, enabled: bool) -> Result<(), String> {
+    use crate::state::AppState;
+    use tauri_plugin_autostart::ManagerExt;
+
+    let state = app.try_state::<AppState>().ok_or("No state")?;
+    let mut config = state.config.lock().map_err(|error| error.to_string())?;
+    let previous = config.launch_at_startup;
+    if previous == enabled {
+        return Ok(());
+    }
+
+    config.launch_at_startup = enabled;
+    if let Err(error) = save_config(&config) {
+        config.launch_at_startup = previous;
+        return Err(error);
+    }
+
+    let autostart_manager = app.autolaunch();
+    let operation = if enabled {
+        autostart_manager.enable()
+    } else {
+        autostart_manager.disable()
+    };
+
+    if let Err(error) = operation {
+        config.launch_at_startup = previous;
+        if let Err(persist_error) = save_config(&config) {
+            return Err(format!(
+                "Failed to update autostart: {error}; failed to restore the saved setting: {persist_error}"
+            ));
+        }
+        return Err(format!("Failed to update autostart: {error}"));
+    }
+
+    Ok(())
+}

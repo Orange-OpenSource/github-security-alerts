@@ -145,4 +145,12 @@ export class TauriService {
   async setRefreshInterval(minutes: number): Promise<void> {
     return invoke('set_refresh_interval', { minutes });
   }
+
+  async getLaunchAtStartup(): Promise<boolean> {
+    return invoke<boolean>('get_launch_at_startup');
+  }
+
+  async setLaunchAtStartup(enabled: boolean): Promise<void> {
+    return invoke('set_launch_at_startup', { enabled });
+  }
 }
