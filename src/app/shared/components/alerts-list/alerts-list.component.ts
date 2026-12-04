@@ -59,6 +59,15 @@ export class AlertsListComponent {
     );
   }
 
+  totalDevAlerts(): number {
+    return this.alerts ? this.alerts.total_alerts - this.totalProdAlerts() : 0;
+  }
+
+  prodPercent(): number {
+    const total = this.alerts?.total_alerts ?? 0;
+    return total > 0 ? Math.round((this.totalProdAlerts() / total) * 100) : 0;
+  }
+
   prodBadgeTitle(repo: RepoAlerts): string | null {
     if (repo.error) return repo.error;
     if (!repo.dependabot_enabled) return 'Dependabot not enabled';

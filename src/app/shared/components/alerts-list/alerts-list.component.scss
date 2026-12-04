@@ -68,16 +68,30 @@
 }
 
 .summary {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px;
+  padding: 16px 16px 16px 19px;
   margin: 12px;
   border-radius: 8px;
   background: colors.$bg-secondary;
 
+  // Left accent bar, kept inside the card so the animation never overflows
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+  }
+
   &.safe {
-    border-left: 3px solid colors.$success-color;
+    &::before {
+      background: colors.$success-color;
+    }
 
     .summary-icon {
       color: colors.$success-color;
@@ -85,7 +99,10 @@
   }
 
   &.danger {
-    border-left: 3px solid colors.$danger-color;
+    &::before {
+      background: colors.$danger-color;
+      animation: danger-bar-pulse 2s ease-in-out infinite;
+    }
 
     .summary-icon {
       color: colors.$danger-color;
@@ -100,19 +117,82 @@
     font-weight: 500;
   }
 
-  .summary-subtext {
-    font-size: 11px;
+  .summary-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .summary-title {
+    font-size: 12px;
+    color: colors.$text-secondary;
+  }
+
+  .summary-main {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-top: 2px;
-    i {
-      font-size: 12px;
-    }
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 12px;
+  }
 
-    &--danger {
-      color: colors.$danger-color;
+  .summary-count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .summary-number {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .summary-across {
+    font-size: 13px;
+    color: colors.$text-secondary;
+  }
+
+  .runtime-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgba(colors.$danger-color, 0.15);
+    color: colors.$danger-color;
+
+    .runtime-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: colors.$danger-color;
     }
+  }
+
+  .summary-bar {
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: colors.$bg-tertiary;
+
+    .summary-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: colors.$danger-color;
+      transition: width 0.3s;
+    }
+  }
+
+  .summary-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: colors.$text-secondary;
   }
 }
 
@@ -253,6 +333,22 @@
     &:hover {
       background: color.adjust(colors.$accent-color, $lightness: -10%);
     }
+  }
+}
+
+@keyframes danger-bar-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary.danger::before {
+    animation: none;
   }
 }
 

@@ -39,21 +39,39 @@
     [class.safe]="alerts.total_alerts === 0"
     [class.danger]="alerts.total_alerts > 0"
   >
-    <i [class]="'summary-icon ' + getAlertIcon()"></i>
-    <span class="summary-text" *ngIf="alerts.total_alerts === 0"
-      >All repositories are secure</span
-    >
-    <div>
-      <span class="summary-text" *ngIf="alerts.total_alerts > 0"
-        >{{ alerts.total_alerts }} security alert(s) found</span
+    <ng-container *ngIf="alerts.total_alerts === 0">
+      <i [class]="'summary-icon ' + getAlertIcon()"></i>
+      <span class="summary-text">All repositories are secure</span>
+    </ng-container>
+
+    <div class="summary-content" *ngIf="alerts.total_alerts > 0">
+      <div class="summary-title">Active Alerts</div>
+      <div class="summary-main">
+        <div class="summary-count">
+          <span class="summary-number">{{ alerts.total_alerts }}</span>
+          <span class="summary-across"
+            >across {{ alerts.repos.length }} repo{{
+              alerts.repos.length > 1 ? "s" : ""
+            }}</span
+          >
+        </div>
+        <span class="runtime-pill" *ngIf="totalProdAlerts() > 0">
+          <span class="runtime-dot"></span>{{ totalProdAlerts() }} runtime
+        </span>
+      </div>
+      <div
+        class="summary-bar"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="prodPercent()"
       >
-      <span
-        class="summary-subtext summary-subtext--danger"
-        *ngIf="totalProdAlerts() > 0"
-      >
-        <!-- <i class="ti ti-alert-triangle"></i> -->
-        {{ totalProdAlerts() }} in runtime dependencies</span
-      >
+        <div class="summary-bar-fill" [style.width.%]="prodPercent()"></div>
+      </div>
+      <div class="summary-footer">
+        <span>{{ prodPercent() }}% in runtime dependencies</span>
+        <span>{{ totalDevAlerts() }} dev / build</span>
+      </div>
     </div>
   </div>
 
