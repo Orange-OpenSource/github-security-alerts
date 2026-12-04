@@ -13,15 +13,28 @@
   <div class="settings-content">
     <div class="user-info">
       <div class="user-content">
-        <i class="ti ti-user user-icon"></i>
-        <span class="username">{{ username }}</span>
+        <span class="user-avatar">
+          <i class="ti ti-user user-icon"></i>
+        </span>
+        <span class="user-details">
+          <span class="username">{{ username }}</span>
+          <span class="token-status">
+            <span class="status-dot"></span>
+            GitHub Token Active
+          </span>
+        </span>
       </div>
-      <button class="sign-out-mini" (click)="onLogout()">
+      <button
+        class="sign-out-mini"
+        (click)="onLogout()"
+        title="Sign out"
+        aria-label="Sign out"
+      >
         <i class="ti ti-logout"></i>
       </button>
     </div>
 
-    <div class="settings-group">
+    <div class="settings-group preferences-card">
       <label class="settings-label">
         <span class="label-text">Auto-refresh interval</span>
         <select
@@ -37,15 +50,12 @@
           <option value="240">4 hours</option>
         </select>
       </label>
-    </div>
 
-    <div class="settings-group" *ngIf="isTauri">
-      <label class="startup-setting">
+      <div class="settings-divider" *ngIf="isTauri"></div>
+      <label class="startup-setting" *ngIf="isTauri">
         <span class="settings-label">
           <span class="label-text">Launch at startup</span>
-          <span class="button-description">
-            Start the app automatically
-          </span>
+          <span class="button-description">Start the app automatically</span>
         </span>
         <span class="toggle-control">
           <input
@@ -78,28 +88,20 @@
     </div>
 
     <!-- Update Settings -->
-    <div class="settings-group" *ngIf="updateService.isTauri">
-      <div class="settings-label">
+    <div class="settings-group updates-card" *ngIf="updateService.isTauri">
+      <div class="section-heading">
         <span class="label-text">Application Updates</span>
-        <div class="button-description">
-          Current version: {{ currentVersion }}
-          <a
-            class="update-status"
-            *ngIf="updateAvailable"
-            href="https://github.com/Orange-OpenSource/github-security-alerts/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="
-              color: #22c55e;
-              margin-left: 8px;
-              cursor: pointer;
-              text-decoration: underline;
-            "
-          >
-            Update available!
-          </a>
-        </div>
+        <span class="version">v{{ currentVersion }}</span>
       </div>
+      <a
+        class="update-status"
+        *ngIf="updateAvailable"
+        href="https://github.com/Orange-OpenSource/github-security-alerts/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Update available!
+      </a>
       <div class="update-controls">
         <button
           class="system-btn"
@@ -114,25 +116,15 @@
           (click)="installUpdate()"
           [disabled]="!updateAvailable || isInstallingUpdate"
           *ngIf="updateAvailable"
-          style="background-color: #22c55e; color: white"
         >
           <i class="ti ti-download"></i>
           {{ isInstallingUpdate ? "Installing..." : "Install Update" }}
         </button>
       </div>
-      <div
-        class="button-description"
-        style="margin-top: 8px; font-size: 12px; color: #64748b"
-      >
-        Updates are checked automatically
-      </div>
+      <div class="button-description">Updates are checked automatically</div>
     </div>
 
     <!-- API Rate Limits -->
-    <div class="settings-group">
-      <app-rate-limit-status></app-rate-limit-status>
-    </div>
-
-    <div class="settings-actions"></div>
+    <app-rate-limit-status></app-rate-limit-status>
   </div>
 </div>

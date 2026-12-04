@@ -13,32 +13,47 @@
 @use "../../../../styles/colors" as colors;
 
 .rate-limit-status {
+  display: block;
+  padding: 12px;
+  background: colors.$bg-secondary;
+  border: 1px solid colors.$border-color;
+  border-radius: 10px;
+
   .status-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin: 0 0 12px 0;
-    font-size: 14px;
+    margin: 0 0 12px;
+    font-size: 13px;
     font-weight: 600;
     color: colors.$text-primary;
 
-    i {
-      font-size: 16px;
+    .status-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .api-label {
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: rgba(colors.$accent-color, 0.15);
       color: colors.$accent-color;
+      font-size: 10px;
+      font-weight: 600;
     }
 
     .refresh-btn {
       background: transparent;
-      border: 1px solid colors.$border-color;
-      border-radius: 4px;
-      padding: 4px 6px;
+      border: none;
+      border-radius: 5px;
+      padding: 5px;
       color: colors.$text-secondary;
       cursor: pointer;
       transition: all 0.2s;
 
       &:hover:not(:disabled) {
-        border-color: colors.$accent-color;
         color: colors.$accent-color;
       }
 
@@ -49,7 +64,7 @@
 
       i {
         font-size: 14px;
-        
+
         &.spinning {
           animation: spin 1s linear infinite;
         }
@@ -60,36 +75,43 @@
   .status-grid {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
 
   .status-card {
-    padding: 12px;
+    padding: 10px 12px;
     background: colors.$bg-primary;
     border: 1px solid colors.$border-color;
     border-radius: 8px;
-    transition: all 0.2s;
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 9px;
 
       .api-type {
-        font-size: 13px;
+        font-size: 11px;
         font-weight: 500;
         color: colors.$text-primary;
+      }
+
+      .remaining {
+        color: colors.$text-secondary;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 10px;
+        white-space: nowrap;
       }
     }
 
     .usage-bar {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: colors.$bg-secondary;
       border-radius: 3px;
       overflow: hidden;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
 
       .usage-fill {
         height: 100%;
@@ -114,12 +136,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-
-      .remaining {
-        color: colors.$text-primary;
-        font-weight: 500;
-      }
+      font-size: 10px;
 
       .reset-time {
         color: colors.$text-secondary;
@@ -143,8 +160,9 @@
 }
 
 .rate-limit-loading {
-  background: colors.$bg-primary;
+  background: colors.$bg-secondary;
   color: colors.$text-secondary;
+  border: 1px solid colors.$border-color;
 
   i.spinning {
     animation: spin 1s linear infinite;

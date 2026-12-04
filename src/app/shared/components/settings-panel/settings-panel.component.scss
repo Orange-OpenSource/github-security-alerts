@@ -19,14 +19,29 @@
   overflow-x: hidden;
 }
 
+:host ::-webkit-scrollbar {
+  width: 6px;
+}
+
+:host ::-webkit-scrollbar-track {
+  background: colors.$bg-primary;
+}
+
+:host ::-webkit-scrollbar-thumb {
+  background: colors.$border-color;
+  border-radius: 3px;
+}
+
 .settings-panel {
-  padding: 16px;
-  background: colors.$bg-secondary;
+  min-height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background: colors.$bg-primary;
 
   .settings-content {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 
     .user-info {
       display: flex;
@@ -34,8 +49,9 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px;
-      background: colors.$bg-primary;
-      border-radius: 8px;
+      background: colors.$bg-secondary;
+      border: 1px solid colors.$border-color;
+      border-radius: 10px;
 
       .user-content {
         display: flex;
@@ -43,119 +59,171 @@
         gap: 12px;
       }
 
-      .user-icon {
-        font-size: 22px;
-        color: #4a90d9;
+      .user-avatar {
+        display: flex;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(colors.$accent-color, 0.15);
+
+        .user-icon {
+          font-size: 18px;
+          color: colors.$accent-color;
+        }
       }
 
-      .username {
-        font-size: 14px;
-        font-weight: 500;
+      .user-details {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+
+        .username {
+          overflow: hidden;
+          font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+          font-size: 13px;
+          font-weight: 600;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .token-status {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          color: colors.$text-secondary;
+          font-size: 11px;
+        }
+
+        .status-dot {
+          width: 6px;
+          height: 6px;
+          flex: 0 0 6px;
+          border-radius: 50%;
+          background: colors.$success-color;
+        }
       }
 
       .sign-out-mini {
-        background: #ef4444;
+        background: rgba(colors.$danger-color, 0.15);
         border: none;
-        color: white;
+        color: colors.$danger-color;
         cursor: pointer;
-        font-size: 14px;
-        padding: 6px 8px;
-        border-radius: 4px;
+        font-size: 16px;
+        padding: 8px;
+        border-radius: 8px;
         display: flex;
         align-items: center;
+        justify-content: center;
         transition: background-color 0.2s;
 
         &:hover {
-          background: #dc2626;
+          background: rgba(colors.$danger-color, 0.25);
         }
       }
-    }
-
-    .settings-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .settings-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       padding: 12px;
-      background: colors.$bg-primary;
-      border-radius: 8px;
+      background: colors.$bg-secondary;
+      border: 1px solid colors.$border-color;
+      border-radius: 10px;
+    }
 
-      .settings-label {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        font-size: 13px;
-        font-weight: 500;
-        cursor: pointer;
+    .settings-label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
 
-        .label-text {
-          color: #ffffff;
-        }
-
-        .refresh-select {
-          padding: 8px 30px 8px 10px;
-          background: colors.$bg-secondary;
-          background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
-          background-repeat: no-repeat;
-          background-position: right 8px center;
-          background-size: 16px;
-          border: 1px solid colors.$border-color;
-          border-radius: 4px;
-          color: #ffffff;
-          font-size: 13px;
-          cursor: pointer;
-          transition: all 0.2s;
-          appearance: none;
-          -webkit-appearance: none;
-          -moz-appearance: none;
-
-          &:hover {
-            border-color: #4a90d9;
-          }
-
-          &:focus {
-            outline: none;
-            border-color: #4a90d9;
-            box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
-          }
-
-          option {
-            background: colors.$bg-secondary;
-            color: #ffffff;
-          }
-        }
+      .label-text {
+        color: colors.$text-primary;
       }
 
-      .startup-setting {
-        display: flex;
+      .refresh-select {
         width: 100%;
-        align-items: center;
-        gap: 16px;
+        padding: 11px 32px 11px 12px;
+        background: colors.$bg-primary;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 16px;
+        border: 1px solid colors.$border-color;
+        border-radius: 8px;
+        color: colors.$text-primary;
+        font: inherit;
+        font-size: 13px;
         cursor: pointer;
+        transition: border-color 0.2s;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
 
-        .settings-label {
-          flex: 1;
+        &:hover,
+        &:focus {
+          outline: none;
+          border-color: colors.$accent-color;
+        }
+
+        option {
+          background: colors.$bg-secondary;
+          color: colors.$text-primary;
         }
       }
     }
-  }
 
-  :host ::-webkit-scrollbar {
-    width: 6px;
-  }
+    .settings-divider {
+      height: 1px;
+      background: colors.$border-color;
+    }
 
-  :host ::-webkit-scrollbar-track {
-    background: colors.$bg-primary;
-  }
+    .startup-setting {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
 
-  :host ::-webkit-scrollbar-thumb {
-    background: colors.$border-color;
-    border-radius: 3px;
+      .settings-label {
+        flex: 1;
+      }
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+
+      .label-text {
+        color: colors.$text-primary;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .version {
+        color: colors.$text-secondary;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+      }
+    }
+
+    .update-status {
+      color: colors.$success-color;
+      font-size: 11px;
+    }
+
+    .updates-card .button-description {
+      margin-top: 0;
+    }
   }
 }
 
@@ -174,12 +242,12 @@
     opacity: 0;
 
     &:focus-visible + .toggle-slider {
-      outline: 2px solid #4a90d9;
+      outline: 2px solid colors.$accent-color;
       outline-offset: 2px;
     }
 
     &:checked + .toggle-slider {
-      background: #4a90d9;
+      background: colors.$accent-color;
 
       &::before {
         transform: translateX(18px);
@@ -219,13 +287,13 @@
 }
 
 .system-btn {
-  background: rgba(#4a90d9, 0.15);
-  color: #4a90d9;
-  border: 1px solid rgba(#4a90d9, 0.3);
-  border-radius: 6px;
-  padding: 10px 16px;
+  background: colors.$bg-tertiary;
+  color: colors.$accent-color;
+  border: 1px solid colors.$border-color;
+  border-radius: 8px;
+  padding: 10px 12px;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.2s;
   display: flex;
@@ -239,8 +307,13 @@
   }
 
   &:hover {
-    background: rgba(#4a90d9, 0.25);
-    border-color: rgba(#4a90d9, 0.5);
+    background: color.adjust(colors.$bg-tertiary, $lightness: 4%);
+    border-color: rgba(colors.$accent-color, 0.5);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   &:active {
@@ -249,9 +322,9 @@
 }
 
 .button-description {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 4px;
+  font-size: 11px;
+  color: colors.$text-secondary;
+  margin-top: 2px;
   font-weight: normal;
 }
 
@@ -286,15 +359,16 @@
 }
 
 .update-btn {
-  background-color: #22c55e !important;
+  background-color: colors.$success-color !important;
   color: white !important;
+  border-color: colors.$success-color !important;
 
   &:hover {
-    background-color: #16a34a !important;
+    background-color: color.adjust(colors.$success-color, $lightness: -10%) !important;
   }
 
   &:disabled {
-    background-color: #6b7280 !important;
+    background-color: colors.$text-secondary !important;
     cursor: not-allowed;
     opacity: 0.6;
   }

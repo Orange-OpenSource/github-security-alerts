@@ -11,10 +11,21 @@
 
 <div class="rate-limit-status" *ngIf="rateLimits">
   <h3 class="status-title">
-    <i class="ti ti-api"></i>
-    Github API Status
-    <button class="refresh-btn" (click)="refresh()" [disabled]="isLoading">
-      <i class="ti" [ngClass]="isLoading ? 'ti-loader spinning' : 'ti-refresh'"></i>
+    <span class="status-heading">
+      <span class="api-label">API</span>
+      GitHub API Status
+    </span>
+    <button
+      class="refresh-btn"
+      (click)="refresh()"
+      [disabled]="isLoading"
+      title="Refresh API status"
+      aria-label="Refresh API status"
+    >
+      <i
+        class="ti"
+        [ngClass]="isLoading ? 'ti-loader spinning' : 'ti-refresh'"
+      ></i>
     </button>
   </h3>
 
@@ -23,16 +34,19 @@
     <div class="status-card" *ngIf="rateLimits.core">
       <div class="card-header">
         <span class="api-type">REST API</span>
+        <span class="remaining"
+          >{{ rateLimits.core.remaining | number }} /
+          {{ rateLimits.core.limit | number }}</span
+        >
       </div>
       <div class="usage-bar">
         <div 
           class="usage-fill" 
-          [style.width.%]="getUsagePercentage(rateLimits.core.remaining, rateLimits.core.limit)"
+          [style.width.%]="100 - getUsagePercentage(rateLimits.core.remaining, rateLimits.core.limit)"
           [ngClass]="'status-' + getStatusColor(getUsagePercentage(rateLimits.core.remaining, rateLimits.core.limit))">
         </div>
       </div>
       <div class="usage-info">
-        <span class="remaining">{{ rateLimits.core.remaining }}/{{ rateLimits.core.limit }}</span>
         <span class="reset-time">Reset in {{ formatResetTime(rateLimits.core.resetAt) }}</span>
       </div>
     </div>
@@ -41,16 +55,19 @@
     <div class="status-card" *ngIf="rateLimits.graphql">
       <div class="card-header">
         <span class="api-type">GraphQL API</span>
+        <span class="remaining"
+          >{{ rateLimits.graphql.remaining | number }} /
+          {{ rateLimits.graphql.limit | number }}</span
+        >
       </div>
       <div class="usage-bar">
         <div 
           class="usage-fill" 
-          [style.width.%]="getUsagePercentage(rateLimits.graphql.remaining, rateLimits.graphql.limit)"
+          [style.width.%]="100 - getUsagePercentage(rateLimits.graphql.remaining, rateLimits.graphql.limit)"
           [ngClass]="'status-' + getStatusColor(getUsagePercentage(rateLimits.graphql.remaining, rateLimits.graphql.limit))">
         </div>
       </div>
       <div class="usage-info">
-        <span class="remaining">{{ rateLimits.graphql.remaining }}/{{ rateLimits.graphql.limit }}</span>
         <span class="reset-time">Reset in {{ formatResetTime(rateLimits.graphql.resetAt) }}</span>
       </div>
     </div>
