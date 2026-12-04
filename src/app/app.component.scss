@@ -24,11 +24,21 @@
   user-select: none;
 }
 
+:host(.macos-window) {
+  background: transparent;
+  border-radius: 12px;
+}
+
 .app-container {
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  background: colors.$bg-primary;
+}
+
+:host(.macos-window) .app-container {
+  border-radius: 12px;
 }
 
 // Ensure view components can scroll properly

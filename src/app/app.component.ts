@@ -9,7 +9,7 @@
  * Software description: A modern desktop application that monitors security vulnerabilities across your GitHub repositories in real-time.
  */
 
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, OnInit, OnDestroy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { APP_CONFIG } from '../environments/environment';
 import {
@@ -39,6 +39,9 @@ interface OwnerAccordion {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AppComponent implements OnInit, OnDestroy {
+  @HostBinding('class.macos-window')
+  macOSWindow = false;
+
   // Auth state
   authenticated = false;
   username: string | null = null;
@@ -90,6 +93,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   async ngOnInit() {
+    this.macOSWindow = this.tauriService.isTauri &&
+      /macintosh|mac os/i.test(navigator.userAgent);
     await this.loadRefreshIntervalFromConfig();
     await this.checkAuthStatus();
 
