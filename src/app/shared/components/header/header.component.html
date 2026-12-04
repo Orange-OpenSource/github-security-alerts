@@ -9,7 +9,7 @@
   Software description: A modern desktop application that monitors security vulnerabilities across your GitHub repositories in real-time.
 -->
 
-<div class="header">
+<div class="header" (mousedown)="startWindowDragging($event)">
   <div class="header-left" (click)="showAlerts()" style="cursor: pointer">
     <span class="logo-container" aria-hidden="true">
       <i class="ti ti-shield-check logo"></i>

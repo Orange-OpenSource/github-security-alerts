@@ -18,6 +18,8 @@ import {
   OnInit,
   OnDestroy,
 } from '@angular/core';
+import { isTauri } from '@tauri-apps/api/core';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { UpdateService } from '../../../core/services';
 
 type ViewMode = 'alerts' | 'repos' | 'settings';
@@ -79,6 +81,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   showSettings(): void {
     this.viewChange.emit('settings');
+  }
+
+  startWindowDragging(event: MouseEvent): void {
+    const target = event.target;
+    if (
+      !isTauri() ||
+      event.button !== 0 ||
+      !(target instanceof Element) ||
+      target.closest('button, a, input, select, textarea, [role="button"]')
+    ) {
+      return;
+    }
+
+    void getCurrentWindow()
+      .startDragging()
+      .catch((error) => console.error('Failed to drag window:', error));
   }
 
   async minimizeApp(): Promise<void> {

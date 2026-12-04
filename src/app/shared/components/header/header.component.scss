@@ -19,14 +19,12 @@
   padding: 12px 16px;
   background: colors.$bg-secondary;
   border-bottom: 1px solid colors.$border-color;
-  -webkit-app-region: drag;
 
   .header-left {
     display: flex;
     align-items: center;
     cursor: pointer;
     gap: 10px;
-    -webkit-app-region: no-drag;
     transition: opacity 0.2s;
 
     &:hover {
@@ -70,7 +68,6 @@
   .header-right {
     display: flex;
     gap: 4px;
-    -webkit-app-region: no-drag;
   }
 }
 
