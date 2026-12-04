@@ -35,6 +35,7 @@ urlencoding = "^2.1.3"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2-app-kit = "0.3.2"
+objc2-foundation = "0.3.2"
 
 [features]
 # by default Tauri runs in production mode

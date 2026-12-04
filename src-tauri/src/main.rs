@@ -53,7 +53,9 @@ fn main() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
-                position_window_near_tray(&window);
+                if let Err(error) = position_window_near_tray(&window) {
+                    eprintln!("Failed to position app window: {error}");
+                }
                 let _ = window.show();
                 let _ = window.set_focus();
                 let _ = window.unminimize();
@@ -114,15 +116,6 @@ fn main() {
             let icon_data = generate_tray_icon(None, has_repos);
             let icon = Image::from_bytes(&icon_data)?;
 
-            // Always show the window on startup — Angular handles the correct
-            // view (login vs alerts) based on auth status via checkAuthStatus()
-            if let Some(window) = app.get_webview_window("main") {
-                set_macos_window_level(&window);
-                position_window_near_tray(&window);
-                let _ = window.show();
-                let _ = window.set_focus();
-            }
-
             let _tray = TrayIconBuilder::with_id("main-tray")
                 .icon(icon)
                 .menu(&menu)
@@ -135,7 +128,9 @@ fn main() {
                         }
                         "show" => {
                             if let Some(window) = app.get_webview_window("main") {
-                                position_window_near_tray(&window);
+                                if let Err(error) = position_window_near_tray(&window) {
+                                    eprintln!("Failed to position app window: {error}");
+                                }
                                 let _ = window.show();
                                 let _ = window.set_focus();
                                 let _ = window.unminimize();
@@ -163,7 +158,7 @@ fn main() {
                     if let TrayIconEvent::Click { 
                         button: MouseButton::Left, 
                         button_state: MouseButtonState::Up, 
-                        .. 
+                        ..
                     } = event {
                         let app = tray.app_handle();
                         if let Some(window) = app.get_webview_window("main") {
@@ -171,7 +166,9 @@ fn main() {
                                 let _ = window.hide();
                             } else {
                                 set_macos_window_level(&window);
-                                position_window_near_tray(&window);
+                                if let Err(error) = position_window_near_tray(&window) {
+                                    eprintln!("Failed to position app window: {error}");
+                                }
                                 let _ = window.show();
                                 let _ = window.set_focus();
                                 let _ = window.unminimize();
@@ -180,6 +177,17 @@ fn main() {
                     }
                 })
                 .build(app)?;
+
+            // Always show the window on startup — Angular handles the correct
+            // view (login vs alerts) based on auth status via checkAuthStatus().
+            if let Some(window) = app.get_webview_window("main") {
+                set_macos_window_level(&window);
+                if let Err(error) = position_window_near_tray(&window) {
+                    eprintln!("Failed to position app window: {error}");
+                }
+                let _ = window.show();
+                let _ = window.set_focus();
+            }
 
             Ok(())
         })

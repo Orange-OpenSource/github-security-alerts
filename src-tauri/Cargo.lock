@@ -10,6 +10,7 @@ dependencies = [
  "dotenv",
  "image",
  "objc2-app-kit",
+ "objc2-foundation",
  "open",
  "reqwest",
  "serde",
