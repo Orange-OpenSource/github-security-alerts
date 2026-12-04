@@ -47,10 +47,15 @@ app-header {
 }
 
 app-login-panel,
-app-repos-panel,
 app-alerts-list {
   flex: 1;
   overflow-y: auto;
+}
+
+app-repos-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 app-settings-panel {

@@ -16,7 +16,7 @@
 
 <div class="alerts-list">
   <!-- Loading spinner -->
-  <div class="loading-spinner" *ngIf="alertsLoading">
+  <div class="loading-spinner" *ngIf="alertsLoading && !alerts">
     <i class="ti ti-refresh spinning"></i> Loading alerts...
   </div>
 

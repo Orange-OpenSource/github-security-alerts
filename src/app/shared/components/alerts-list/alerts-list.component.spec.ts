@@ -35,6 +35,21 @@ describe('AlertsListComponent filters and sort', () => {
     fixture.detectChanges();
   });
 
+  it('shows the loading indicator only before alerts are first loaded', () => {
+    fixture.componentRef.setInput('alerts', null);
+    fixture.componentRef.setInput('alertsLoading', true);
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('.loading-spinner'),
+    ).not.toBeNull();
+
+    fixture.componentRef.setInput('alerts', alerts);
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('.loading-spinner'),
+    ).toBeNull();
+  });
+
   it('sorts by priority by default', () => {
     expect(names()).toEqual(['beta', 'alpha', 'dev-only']);
   });

@@ -12,9 +12,13 @@
 <div class="repos-panel">
   <div class="repos-header">
     <h3>Select Repositories to Monitor</h3>
+    <span class="repos-count"
+      >{{ selectedCount }} selected</span
+    >
   </div>
 
   <div class="search-box">
+    <i class="ti ti-search" aria-hidden="true"></i>
     <input
       type="text"
       [ngModel]="searchQuery"
@@ -22,8 +26,6 @@
       placeholder="Search repositories..."
     />
   </div>
-
-  <div class="repos-count">{{ selectedCount }} repositories selected</div>
 
   <div class="loading-spinner" *ngIf="ownersLoading">
     <i class="ti ti-loader spinning"></i>
@@ -37,7 +39,10 @@
         (click)="onToggleOwner(ownerAcc)"
         [class.expanded]="ownerAcc.expanded"
       >
-        <span class="accordion-icon">{{ ownerAcc.expanded ? "▼" : "▶" }}</span>
+        <i
+          class="ti ti-chevron-right accordion-icon"
+          [class.expanded]="ownerAcc.expanded"
+        ></i>
         <i
           [class]="
             'owner-icon ti ' +
@@ -51,10 +56,6 @@
         <span class="owner-badge loading" *ngIf="ownerAcc.loading">
           <i class="ti ti-loader spinning"></i>
         </span>
-      </div>
-
-      <!-- Accordion Content -->
-      <div class="accordion-content" *ngIf="ownerAcc.expanded">
         <div
           class="accordion-actions"
           *ngIf="ownerAcc.loaded && ownerAcc.repos.length > 0"
@@ -66,7 +67,10 @@
             Select None
           </button>
         </div>
+      </div>
 
+      <!-- Accordion Content -->
+      <div class="accordion-content" *ngIf="ownerAcc.expanded">
         <div class="loading-spinner small" *ngIf="ownerAcc.loading">
           <i class="ti ti-loader spinning"></i>
         </div>
@@ -97,6 +101,6 @@
   </div>
 
   <button class="primary-btn" (click)="onDone()">
-    <i class="ti ti-check"></i> Done - View Alerts
+    <i class="ti ti-check"></i> Done — View Alerts
   </button>
 </div>
