@@ -48,6 +48,9 @@ export class AppComponent implements OnInit, OnDestroy {
   authLoading = false;
   oauthLoading = false;
   existingToken: string | null = null;
+  private authRetryTimeout: ReturnType<typeof setTimeout> | null = null;
+  private authStatusCheck: Promise<void> | null = null;
+  private destroyed = false;
 
   // Owners & Repos state
   owners: OwnerAccordion[] = [];
@@ -102,7 +105,38 @@ export class AppComponent implements OnInit, OnDestroy {
     this.updateService.startAutomaticUpdateCheck(this.refreshIntervalMinutes);
   }
 
-  async checkAuthStatus() {
+  checkAuthStatus(): Promise<void> {
+    this.stopAuthRetry();
+    if (!this.authStatusCheck) {
+      this.authStatusCheck = this.loadAuthStatus().finally(() => {
+        this.authStatusCheck = null;
+        this.scheduleAuthRetry();
+      });
+    }
+    return this.authStatusCheck;
+  }
+
+  private scheduleAuthRetry(): void {
+    this.stopAuthRetry();
+    if (!this.destroyed && !this.authenticated && this.existingToken) {
+      this.authRetryTimeout = setTimeout(() => {
+        if (this.authLoading || this.oauthLoading) {
+          this.scheduleAuthRetry();
+        } else {
+          this.checkAuthStatus();
+        }
+      }, 30000);
+    }
+  }
+
+  private stopAuthRetry(): void {
+    if (this.authRetryTimeout !== null) {
+      clearTimeout(this.authRetryTimeout);
+      this.authRetryTimeout = null;
+    }
+  }
+
+  private async loadAuthStatus(): Promise<void> {
     try {
       const status: AuthStatus = await this.tauriService.getAuthStatus();
       this.authenticated = status.authenticated;
@@ -116,9 +150,11 @@ export class AppComponent implements OnInit, OnDestroy {
         this.existingToken = null;
       }
 
-      if (this.authenticated) {
+      if (this.authenticated && !this.destroyed) {
         await this.fetchAlerts();
-        this.startAutoRefresh();
+        if (!this.destroyed) {
+          this.startAutoRefresh();
+        }
       }
     } catch (err) {
       console.error('Error checking auth status:', err);
@@ -142,6 +178,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.error = '';
 
     try {
+      await this.authStatusCheck;
+      this.stopAuthRetry();
       await this.tauriService.setToken(token.trim());
       await this.checkAuthStatus();
 
@@ -153,6 +191,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.error = `Authentication failed: ${err}`;
     } finally {
       this.authLoading = false;
+      this.scheduleAuthRetry();
     }
   }
 
@@ -179,6 +218,8 @@ export class AppComponent implements OnInit, OnDestroy {
     });
 
     try {
+      await this.authStatusCheck;
+      this.stopAuthRetry();
       // Get the OAuth URL and open it
       const oauthUrl = await this.tauriService.startOAuthFlow();
 
@@ -202,6 +243,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.error = `OAuth authentication failed: ${err}`;
     } finally {
       this.oauthLoading = false;
+      this.scheduleAuthRetry();
     }
   }
 
@@ -217,9 +259,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
   async logout() {
     try {
+      await this.authStatusCheck;
+      this.stopAuthRetry();
       await this.tauriService.logout();
       this.authenticated = false;
       this.username = null;
+      this.existingToken = null;
       this.owners = [];
       this.alerts = null;
       this.selectedReposFullNames.clear();
@@ -227,6 +272,7 @@ export class AppComponent implements OnInit, OnDestroy {
       await this.tauriService.updateTrayIcon(0);
     } catch (err) {
       this.error = `Failed to logout: ${err}`;
+      this.scheduleAuthRetry();
     }
   }
 
@@ -432,6 +478,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.destroyed = true;
+    this.stopAuthRetry();
     this.stopAutoRefresh();
     this.updateService.stopAutomaticUpdateCheck();
   }

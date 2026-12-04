@@ -24,6 +24,7 @@ Why ? **This application is not code-signed** with a commercial certificate, whi
 - **System Tray Integration**: Minimize to system tray with icon status indicators
 - **Auto-refresh**: Automatic alert updates every hour (configurable)
 - **Launch at Startup**: Configure automatic launch at sign-in from Settings (enabled by default)
+- **Automatic Reconnection**: If the network or VPN is unavailable at startup, retry the saved token every 30 seconds until connected. This works even when alert auto-refresh is disabled; invalid tokens require signing in again.
 
 ## 📥 Download
 
