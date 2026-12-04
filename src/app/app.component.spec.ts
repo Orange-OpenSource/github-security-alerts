@@ -129,7 +129,9 @@ describe('AppComponent async updates', () => {
     await fixture.whenStable();
 
     expect(fixture.nativeElement.textContent).not.toContain('Loading alerts...');
-    expect(fixture.nativeElement.textContent).toContain('2 security alert(s) found');
+    expect(
+      fixture.nativeElement.querySelector('.summary-number').textContent.trim(),
+    ).toBe('2');
   });
 
   it('displays an error and stops loading when a refresh fails', async () => {

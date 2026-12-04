@@ -29,7 +29,35 @@ export class AlertsListComponent {
 
   @Output() showRepos = new EventEmitter<void>();
 
+  filter: 'all' | 'runtime' = 'all';
+  sort: 'priority' | 'name' = 'priority';
+
   constructor(private tauriService: TauriService) {}
+
+  setFilter(filter: 'all' | 'runtime'): void {
+    this.filter = filter;
+  }
+
+  toggleSort(): void {
+    this.sort = this.sort === 'priority' ? 'name' : 'priority';
+  }
+
+  visibleRepos(): RepoAlerts[] {
+    if (!this.alerts) return [];
+    const repos =
+      this.filter === 'runtime'
+        ? this.alerts.repos.filter((repo) => this.prodAlerts(repo) > 0)
+        : [...this.alerts.repos];
+    return repos.sort((a, b) => {
+      if (this.sort === 'priority') {
+        const diff =
+          this.prodAlerts(b) - this.prodAlerts(a) ||
+          b.dev_alerts - a.dev_alerts;
+        if (diff !== 0) return diff;
+      }
+      return a.name.localeCompare(b.name);
+    });
+  }
 
   getAlertIcon(): string {
     if (!this.alerts) return 'ti ti-circle-filled';

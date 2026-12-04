@@ -76,21 +76,54 @@
   </div>
 
   <!-- Repository List -->
+  <div class="repo-toolbar" *ngIf="alerts && alerts.repos.length > 0">
+    <div class="repo-tabs">
+      <button
+        type="button"
+        class="repo-tab"
+        [class.active]="filter === 'all'"
+        (click)="setFilter('all')"
+      >
+        All Alerts
+      </button>
+      <button
+        type="button"
+        class="repo-tab"
+        [class.active]="filter === 'runtime'"
+        (click)="setFilter('runtime')"
+      >
+        Runtime Only
+      </button>
+    </div>
+    <button type="button" class="repo-sort" (click)="toggleSort()">
+      <i class="ti ti-arrows-sort"></i>
+      {{ sort === "priority" ? "Priority" : "Name" }}
+    </button>
+  </div>
+
   <div class="repo-list" *ngIf="alerts && alerts.repos.length > 0">
+    <div class="repo-empty" *ngIf="visibleRepos().length === 0">
+      No runtime alerts
+    </div>
     <div
       class="repo-item"
-      *ngFor="let repo of alerts.repos"
+      *ngFor="let repo of visibleRepos()"
       [class.has-alerts]="repo.alerts > 0"
       (click)="openRepoOnGitHub(repo.name)"
     >
       <div class="repo-info">
-        <i class="ti ti-package repo-icon"></i>
         <span class="repo-name">{{ repo.name.split("/")[1] }}</span>
         <span class="repo-org">{{ repo.name.split("/")[0] }}</span>
       </div>
       <div class="repo-badges">
         <div
           class="repo-badge"
+          *ngIf="
+            prodAlerts(repo) > 0 ||
+            repo.error ||
+            !repo.dependabot_enabled ||
+            repo.dev_alerts === 0
+          "
           [class.safe]="
             prodAlerts(repo) === 0 &&
             repo.dev_alerts === 0 &&
@@ -106,7 +139,6 @@
           <i
             *ngIf="!repo.dependabot_enabled && !repo.error"
             class="ti ti-minus"
-            style="color: #64748b"
           ></i>
           <i
             *ngIf="
@@ -120,7 +152,7 @@
           <span *ngIf="prodAlerts(repo) > 0">{{ prodAlerts(repo) }}</span>
         </div>
         <div
-          class="repo-badge repo-badge--dev"  
+          class="repo-badge repo-badge--dev"
           *ngIf="repo.dev_alerts > 0"
           title="{{
             repo.dev_alerts

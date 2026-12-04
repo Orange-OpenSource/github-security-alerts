@@ -1,0 +1,53 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AlertsResponse, TauriService } from '../../../core/services';
+import { AlertsListComponent } from './alerts-list.component';
+
+describe('AlertsListComponent filters and sort', () => {
+  let fixture: ComponentFixture<AlertsListComponent>;
+
+  const alerts: AlertsResponse = {
+    total_alerts: 40,
+    repos: [
+      { name: 'org/dev-only', alerts: 20, dev_alerts: 20, dependabot_enabled: true },
+      { name: 'org/alpha', alerts: 5, dev_alerts: 1, dependabot_enabled: true },
+      { name: 'org/beta', alerts: 15, dev_alerts: 5, dependabot_enabled: true },
+    ],
+  };
+
+  const names = (): string[] =>
+    Array.from(
+      fixture.nativeElement.querySelectorAll('.repo-item .repo-name')
+    ).map((el) => (el as HTMLElement).textContent?.trim() ?? '');
+
+  const click = (selector: string, index = 0): void => {
+    const buttons = fixture.nativeElement.querySelectorAll(selector);
+    (buttons[index] as HTMLButtonElement).click();
+    fixture.detectChanges();
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      declarations: [AlertsListComponent],
+      providers: [{ provide: TauriService, useValue: {} }],
+    });
+    fixture = TestBed.createComponent(AlertsListComponent);
+    fixture.componentRef.setInput('alerts', alerts);
+    fixture.detectChanges();
+  });
+
+  it('sorts by priority by default', () => {
+    expect(names()).toEqual(['beta', 'alpha', 'dev-only']);
+  });
+
+  it('sorts by name when toggled', () => {
+    click('.repo-sort');
+    expect(names()).toEqual(['alpha', 'beta', 'dev-only']);
+  });
+
+  it('keeps only repos with runtime alerts in the runtime tab', () => {
+    click('.repo-tab', 1);
+    expect(names()).toEqual(['beta', 'alpha']);
+    click('.repo-tab', 0);
+    expect(names().length).toBe(3);
+  });
+});
