@@ -168,14 +168,6 @@ fn main() {
                 })
                 .build(app)?;
 
-            // Always show the window on startup — Angular handles the correct
-            // view (login vs alerts) based on auth status via checkAuthStatus().
-            if let Some(window) = app.get_webview_window("main") {
-                if let Err(error) = show_app_window(&window) {
-                    eprintln!("Failed to show app window: {error}");
-                }
-            }
-
             Ok(())
         })
         .on_window_event(|window, event| {
