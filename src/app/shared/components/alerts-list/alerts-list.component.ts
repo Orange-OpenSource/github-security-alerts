@@ -48,6 +48,8 @@ export class AlertsListComponent {
       this.filter === 'runtime'
         ? this.alerts.repos.filter((repo) => this.prodAlerts(repo) > 0)
         : [...this.alerts.repos];
+    const repoName = (repo: RepoAlerts) =>
+      repo.name.slice(repo.name.lastIndexOf('/') + 1);
     return repos.sort((a, b) => {
       if (this.sort === 'priority') {
         const diff =
@@ -55,7 +57,12 @@ export class AlertsListComponent {
           b.dev_alerts - a.dev_alerts;
         if (diff !== 0) return diff;
       }
-      return a.name.localeCompare(b.name);
+      return (
+        repoName(a).localeCompare(repoName(b), undefined, {
+          sensitivity: 'base',
+        }) ||
+        a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+      );
     });
   }
 

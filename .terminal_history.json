@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "workspacePath": "/Users/sbo/Workspace/github-security-alerts/github-security-alerts",
+  "entries": [
+    {
+      "command": "npm run tauri:bundle",
+      "timestamp": 1796917561735,
+      "cwd": "/Users/sbo/Workspace/github-security-alerts/github-security-alerts"
+    }
+  ],
+  "lastUpdated": 1796917561735
+}

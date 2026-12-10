@@ -59,6 +59,37 @@ describe('AlertsListComponent filters and sort', () => {
     expect(names()).toEqual(['alpha', 'beta', 'dev-only']);
   });
 
+  it('sorts by repository name before organization name', () => {
+    fixture.componentRef.setInput('alerts', {
+      total_alerts: 3,
+      repos: [
+        {
+          name: 'z-org/zebra',
+          alerts: 1,
+          dev_alerts: 0,
+          dependabot_enabled: true,
+        },
+        {
+          name: 'a-org/alpha',
+          alerts: 1,
+          dev_alerts: 0,
+          dependabot_enabled: true,
+        },
+        {
+          name: 'm-org/beta',
+          alerts: 1,
+          dev_alerts: 0,
+          dependabot_enabled: true,
+        },
+      ],
+    });
+    fixture.detectChanges();
+
+    click('.repo-sort');
+
+    expect(names()).toEqual(['alpha', 'beta', 'zebra']);
+  });
+
   it('keeps only repos with runtime alerts in the runtime tab', () => {
     click('.repo-tab', 1);
     expect(names()).toEqual(['beta', 'alpha']);
