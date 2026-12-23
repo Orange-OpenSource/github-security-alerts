@@ -131,3 +131,5 @@ The build checks that the tag matches the versions in the repository.
 
 - Only the `/dist` folder is included in the final bundle
 - Prefer `web:serve` for frontend work to improve speed
+- On macOS 14 and later, background throttling is disabled so the hidden window
+  can load and refresh alerts without being opened.

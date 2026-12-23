@@ -49,3 +49,5 @@ src-tauri/target
 src-tauri/WixTools
 src-tauri/gen
 .env
+
+.terminal_history.json

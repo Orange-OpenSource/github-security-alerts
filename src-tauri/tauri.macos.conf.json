@@ -14,6 +14,7 @@
         "backgroundColor": "#00000000",
         "alwaysOnTop": true,
         "visible": false,
+        "backgroundThrottling": "disabled",
         "skipTaskbar": true,
         "center": false,
         "devtools": true,

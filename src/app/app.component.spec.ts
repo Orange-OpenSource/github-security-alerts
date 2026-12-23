@@ -99,6 +99,17 @@ describe('AppComponent authentication recovery', () => {
     app = new AppComponent(tauri, TestBed.inject(UpdateService), TestBed.inject(TranslateService));
   });
 
+  it('loads alerts and updates the tray during initialization', fakeAsync(() => {
+    tauri.getAuthStatus.and.resolveTo({ authenticated: true, username: 'user' });
+
+    app.ngOnInit();
+    flushMicrotasks();
+
+    expect(tauri.getGitHubSecurityAlerts).toHaveBeenCalledTimes(1);
+    expect(tauri.updateTrayIcon).toHaveBeenCalledOnceWith(2);
+    app.ngOnDestroy();
+  }));
+
   it('retries network failures until connected even with alert auto-refresh disabled', fakeAsync(() => {
     spyOn(console, 'error');
     tauri.getAuthStatus.and.rejectWith(new Error('Network unavailable'));
